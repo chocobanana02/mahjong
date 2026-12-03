@@ -1,0 +1,151 @@
+body {
+    background-color: rgb(255, 246, 208);
+}
+h1 {
+    color: rgb(238, 121, 53);
+}
+h2 {
+    color: rgb(255, 176, 72);
+}
+button {
+    background-color: #eab348;
+    color: white;
+    font-size: 20px;
+    padding: 13px;
+    border: none;
+    border-radius: 15px;
+    margin: 5px;
+}
+.characters {
+    display: flex;
+}
+.character {
+    margin-right: 20px;
+}
+.character {
+    text-align: center;
+}
+#hand {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+}
+.tile-button {
+    width: 48px;
+    height: 64px;
+    background: white;
+    color: black;
+    border: 2px solid #333;
+    border-radius: 6px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 0;
+}
+.tile-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+#meldArea {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+.meld-group {
+    display: flex;
+    gap: 2px;
+}
+.meld-tile {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 55px;
+
+    background: white;
+    color: black;
+    border: 2px solid #333;
+    border-radius: 5px;
+
+    font-size: 16px;
+    font-weight: bold;
+}
+.meld-back {
+    background: #e5bd65;
+}
+#eventLog {
+    background: #fffdf5;
+    border: 2px solid #eab348;
+    border-radius: 10px;
+    padding: 10px;
+    height: 160px;
+    overflow-y: auto;
+    font-size: 15px;
+    color: #333;
+}
+#eventLog div {
+    padding: 4px;
+}
+#eventLog div:first-child {
+    font-weight: bold;
+    color: #d97925;
+}
+#cpuThinking {
+    color: #d97925;
+    font-weight: bold;
+    animation: thinking 1s infinite;
+}
+@keyframes thinking {
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.4;
+    }
+}
+#settingsPanel {
+    background: #fffdf5;
+    border: 2px solid #eab348;
+    border-radius: 15px;
+    padding: 20px;
+    margin: 15px 0;
+    max-width: 450px;
+    color: #333;
+}
+#soundVolume {
+    width: 90%;
+    accent-color: #eab348;
+}
+#soundMute {
+    accent-color: #eab348;
+}
+#cpuSpeed {
+    font-size: 16px;
+    padding: 10px;
+    border: 2px solid #eab348;
+    border-radius: 8px;
+    background: white;
+}
+#volumeLabel {
+    color: #d97925;
+    font-weight: bold;
+}
+#yakuArea:not(:empty) {
+    background: #fffdf5;
+    border: 2px solid #eab348;
+    border-radius: 12px;
+    padding: 15px;
+    margin: 15px 0;
+    max-width: 400px;
+}
+#yakuArea p {
+    margin: 6px 0;
+}
+#yakuArea h3 {
+    color: #d97925;
+    border-top: 1px solid #eab348;
+    padding-top: 10px;
+}

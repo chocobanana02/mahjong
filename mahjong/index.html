@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>自探索者麻雀</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="home">
+        <h1>自探索者麻雀</h1>
+        <p>ようこそ、自探索者麻雀へ！</p>
+        <button onclick="startGame()">対局開始</button>
+        <button>キャラクター選択</button>
+        <button onclick="openSettings()">設定</button>
+
+<div id="settingsPanel" hidden>
+    <h2>設定</h2>
+
+    <p>効果音の音量：<span id="volumeLabel">100%</span></p>
+
+    <input
+        type="range"
+        id="soundVolume"
+        min="0"
+        max="100"
+        step="5"
+        value="100"
+        oninput="changeSettings()"
+    >
+
+    <p>
+        <label>
+            <input
+                type="checkbox"
+                id="soundMute"
+                onchange="changeSettings()"
+            >
+            効果音をミュートする
+        </label>
+    </p>
+
+    <button onclick="playSound('notice')">
+        試聴
+    </button>
+
+    <h3>CPUの行動速度</h3>
+
+    <select id="cpuSpeed" onchange="changeSettings()">
+        <option value="1.5">ゆっくり</option>
+        <option value="1" selected>普通</option>
+        <option value="0.5">速い</option>
+    </select>
+
+    <p>
+        <button onclick="resetSettings()">初期設定に戻す</button>
+        <button onclick="closeSettings()">閉じる</button>
+    </p>
+</div>
+        <h2>登場キャラクター</h2>
+        <div class="characters">
+            <div class="character">
+                <p>西園寺悠正</p>
+                <img src="haruma.png" width="200">
+            </div>
+
+            <div class="character">
+                <p>御影黎</p>
+                <img src="rei.png" width="200">
+            </div>
+
+            <div class="character">
+                <p>結城紡久</p>
+                <img src="tumugu.png" width="200">
+            </div>
+
+            <div class="character">
+                <p>篠原颯真</p>
+                <img src="souma.png" width="200">
+            </div>
+
+        </div>
+    </div>
+    <div id="game" hidden>
+        <h1>対局画面</h1>
+        <h2>東1局</h2>
+        <p id="playerScore">持ち点：25000点</p>
+        <p id="riichiPool">供託：0本</p>
+        <p id="wallCount"></p>
+        <p id="doraArea"></p>
+        <h2>対戦相手</h2>
+        <div id="cpuArea"></div>
+        <h2>対局ログ</h2>
+        <div id="eventLog"></div>
+        <p id="cpuThinking" hidden>CPUの行動中…</p>
+        <h2>手牌</h2>
+        <div id="hand"></div>
+        <p id="shantenStatus"></p>
+        <h2>副露</h2>
+        <div id="meldArea"></div>
+        <h2>捨て牌</h2>
+        <p id="discard"></p>
+        <button onclick="tsumo()">ツモ</button>
+        <button onclick="winTsumo()">ツモ和了</button>
+        <button onclick="toggleRiichi()">リーチ</button>
+        <div id="ankanArea" hidden></div>
+        <p id="riichiStatus"></p>
+        <div id="ronArea" hidden>
+            <p id="ronMessage"></p>
+            <button onclick="winRon()">ロン</button>
+            <button onclick="skipRon()">スキップ</button>
+        </div>
+        <div id="ponArea" hidden>
+            <p id="ponMessage"></p>
+
+            <button id="ponButton" onclick="playerPon()">ポン</button>
+
+            <button id="kanButton" onclick="playerOpenKan()">カン</button>
+
+            <div id="chiOptions"></div>
+
+            <button onclick="skipPon()">スキップ</button>
+        </div>
+        <p id="result"></p>
+        <div id="yakuArea"></div>
+        <button onclick="backHome()">ホームに戻る</button>
+    </div>
+    <script src="tiles.js"></script>
+    <script src="winning.js"></script>
+    <script src="yaku.js"></script>
+    <script src="roundEvents.js"></script>
+    <script src="shanten.js"></script>
+    <script src="calls.js"></script>
+    <script src="sound.js"></script>
+    <script src="settings.js"></script>
+    <script src="cpu.js"></script>
+    <script src="actions.js"></script>
+    <script src="display.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
